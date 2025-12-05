@@ -1,0 +1,43 @@
+<h2>Agendamentos</h2>
+
+<form action="/agendamentos/criar" method="POST" class="form-medio">
+
+    <label>Cliente:</label>
+    <input type="text" name="clienteNome" placeholder="Nome cliente" required>
+
+
+    <label>Serviço:</label>
+     <input type="text" name="servicoNome" placeholder="servico Nome" required>
+    <label>Horário:</label>
+    <input type="time" name="horario" required>
+
+    <button type="submit">Agendar</button>
+</form>
+
+
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>horário</th>
+        <th>cliente</th>
+        <th>serviço</th>
+        <th>ações</th>
+    </tr>
+
+    {{#each agendamentos}}
+    <tr>
+        <td>{{id}}</td>
+        <td>{{horario}}</td>
+        <td>{{clienteNome}}</td>
+        <td>{{servicoNome}}</td>
+        <td>
+            <a href="/agendamentos/{{id}}">Detalhes</a>
+            <a href="/agendamentos/editar/{{id}}" class="editar">Editar</a>
+            <a href="/agendamentos/remover/{{id}}" class="deletar">Excluir</a>
+        </td>
+    </tr>
+    {{/each}}
+</table>
+
+<a href="/" class="voltar">← Voltar</a>

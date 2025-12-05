@@ -1,0 +1,16 @@
+<h2>Editar</h2>
+
+<form action="/agendamentos/{{agendamento.id}}" method="POST" class="form-medio">
+    
+    <label>Cliente:</label>
+    <input type="text" name="clienteNome" value = "{{agendamento.clienteNome}}" required>
+
+
+    <label>Serviço:</label>
+     <input type="text" name="servicoNome" value="{{agendamento.servicoNome}}" required>
+    <label>Horário:</label>
+    <input type="time" name="horario" value=" {{agendamento.horario}}" required>
+    <button type="submit">Salvar</button>
+</form>
+
+<a href="/clientes" class="voltar">← Voltar</a>
